@@ -24,7 +24,7 @@ export function TestimonialCard({ testimonial, delay = 0, isVisible }: Testimoni
   return (
     <article
       className={cn(
-        "group relative bg-codex-slate rounded-xl p-10 border border-codex-ash",
+        "group relative bg-codex-slate rounded-xl p-10 border border-codex-ash glass-shine",
         "transition-all duration-700 ease-codex-smooth",
         "hover:-translate-y-2 hover:shadow-xl hover:shadow-codex-gold/10",
         "hover:border-codex-gold/30",

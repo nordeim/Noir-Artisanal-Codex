@@ -39,7 +39,7 @@ export function Footer() {
               <ul className="space-y-4">
                 {section.links.map((link) => (
                   <li key={link}>
-                    <a href="#" className="font-instrument text-sm text-codex-mist hover:text-codex-gold transition-colors">
+                    <a href="#" className="font-instrument text-sm text-codex-mist hover:text-codex-gold transition-all duration-300">
                       {link}
                     </a>
                   </li>

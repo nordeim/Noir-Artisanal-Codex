@@ -25,7 +25,7 @@ export function MentorCard({ mentor, delay = 0, isVisible }: MentorCardProps) {
   return (
     <article
       className={cn(
-        "group relative bg-codex-charcoal rounded-xl overflow-hidden border border-codex-ash",
+        "group relative bg-codex-charcoal rounded-xl overflow-hidden border border-codex-ash glass-shine",
         "transition-all duration-700 ease-codex-smooth",
         "hover:-translate-y-3 hover:shadow-2xl hover:shadow-codex-gold/10",
         "hover:border-codex-gold/30",

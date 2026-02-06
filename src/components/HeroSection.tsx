@@ -38,7 +38,8 @@ export function HeroSection() {
         {/* Hero Title - Bodoni Moda */}
         <h1
           className={cn(
-            "hero-title text-5xl md:text-7xl lg:text-9xl mb-6 text-shadow-gold text-codex-cream",
+            "hero-title text-5xl md:text-7xl lg:text-9xl mb-6 text-codex-cream transition-all duration-500",
+            "dark:text-shadow-gold text-shadow-none",
             "transition-all duration-1000 delay-200 ease-out",
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           )}
@@ -50,7 +51,7 @@ export function HeroSection() {
         {/* Subtitle - Bodoni Moda */}
         <h2
           className={cn(
-            "font-bodoni text-2xl md:text-3xl lg:text-4xl mb-8 text-codex-silver",
+            "font-bodoni text-2xl md:text-3xl lg:text-4xl mb-8 text-codex-silver transition-colors duration-500",
             "transition-all duration-1000 delay-400 ease-out",
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           )}
@@ -61,7 +62,7 @@ export function HeroSection() {
         {/* Body Copy - Instrument Sans */}
         <p
           className={cn(
-            "font-instrument text-lg md:text-xl text-codex-mist max-w-2xl mx-auto mb-12 leading-relaxed",
+            "font-instrument text-lg md:text-xl text-codex-mist max-w-2xl mx-auto mb-12 leading-relaxed transition-colors duration-500",
             "transition-all duration-1000 delay-600 ease-out",
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           )}
@@ -81,20 +82,21 @@ export function HeroSection() {
           <a
             href="#courses"
             className="group relative px-10 py-4 bg-codex-gold text-codex-void rounded-full overflow-hidden
-              font-instrument font-bold text-lg hover:bg-codex-gold-light transition-all duration-300
+              font-instrument font-bold text-lg hover:bg-codex-gold-light transition-all duration-500
               shadow-[0_0_20px_rgba(201,169,98,0.3)] hover:shadow-[0_0_30px_rgba(201,169,98,0.5)]"
           >
             <span className="relative z-10">Explore the Codex</span>
             <span className="absolute inset-0 bg-gradient-to-r from-codex-gold-dark to-codex-gold opacity-0 
-              group-hover:opacity-100 transition-opacity duration-300" />
+              group-hover:opacity-100 transition-opacity duration-500" />
           </a>
 
           <a
             href="#newsletter"
             className="group relative px-10 py-4 border-2 border-codex-gold text-codex-gold rounded-full overflow-hidden
-              font-instrument font-bold text-lg hover:bg-codex-gold/10 transition-all duration-300"
+              font-instrument font-bold text-lg hover:bg-codex-gold/10 transition-all duration-500 shadow-sm"
           >
             <span className="relative z-10">Download Syllabus</span>
+            <div className="absolute inset-0 bg-codex-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </a>
         </div>
 

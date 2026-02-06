@@ -32,7 +32,7 @@ export function SectionHeader({
       <h2
         className={cn(
           "font-bodoni text-4xl md:text-6xl font-bold text-codex-cream mb-6",
-          "relative inline-block",
+          "relative inline-block transition-colors duration-500",
           "transition-all duration-1000 delay-200 ease-out",
           isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         )}
@@ -41,7 +41,7 @@ export function SectionHeader({
         {title}
         {/* Letterpress Shadow Effect */}
         <span
-          className="absolute inset-0 text-codex-ash opacity-40 select-none pointer-events-none"
+          className="absolute inset-0 text-codex-ash opacity-40 select-none pointer-events-none transition-all duration-500"
           style={{
             filter: "blur(1px)",
             transform: "translateY(2px)",

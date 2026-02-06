@@ -59,6 +59,7 @@
   --animate-fade-in-up: fadeInUp 1s var(--ease-codex-dramatic) forwards;
   --animate-fade-in-down: fadeInDown 1s var(--ease-codex-dramatic) forwards;
   --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shine: shine 3s infinite;
 
   @keyframes float {
     0%, 100% { transform: translate(0, 0); }
@@ -104,6 +105,36 @@
     0%, 100% { opacity: 0.2; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(1.05); }
   }
+
+  @keyframes shine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(200%); }
+  }
+}
+
+/* ========================================
+   LIGHT MODE (DAY ATELIER) OVERRIDES
+   ======================================== */
+
+.light {
+  /* Overriding variables for a warm parchment theme */
+  --color-codex-void: #FCFBF7;
+  --color-codex-charcoal: #F5F2EA;
+  --color-codex-slate: #EDE8DE;
+  --color-codex-ash: #DED8CD;
+  --color-codex-smoke: #CDCBB0;
+  
+  --color-codex-mist: #7A766A;
+  --color-codex-silver: #4A473E;
+  --color-codex-cream: #1A1815;
+  --color-codex-ivory: #090807;
+  
+  --color-codex-gold: #B8860B;
+  --color-codex-gold-light: #D4AF37;
+  --color-codex-gold-dark: #8B7500;
+  
+  /* Background system updates for light mode */
+  --bg-heritage-paper: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23B8860B' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
 }
 
 /* ========================================
@@ -156,6 +187,7 @@
     font-family: var(--font-instrument);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
   }
 
   /* Custom Scrollbar */
@@ -207,5 +239,30 @@
 
   .text-shadow-gold {
     text-shadow: 0 0 15px rgba(201, 169, 98, 0.4);
+  }
+
+  .glass-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent
+    );
+    transition: 0.5s;
+  }
+
+  .glass-shine:hover::after {
+    left: 100%;
   }
 }

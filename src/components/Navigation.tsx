@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { cn } from "../utils/cn";
+import { ThemeToggle } from "./ThemeToggle";
 
 /**
  * NUIT ÉTERNELLE Navigation
@@ -49,7 +50,7 @@ export function Navigation() {
         {/* Logo */}
         <a 
           href="#hero" 
-          className="font-bodoni text-2xl font-bold text-codex-cream group flex items-center"
+          className="font-bodoni text-2xl font-bold text-codex-cream group flex items-center transition-colors duration-500"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -60,13 +61,13 @@ export function Navigation() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-10">
+        <nav className="hidden md:flex items-center space-x-8">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               className={cn(
-                "font-instrument text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-300 relative py-2",
+                "font-instrument text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-500 relative py-2",
                 activeSection === link.id ? "text-codex-gold" : "text-codex-silver hover:text-codex-cream"
               )}
             >
@@ -77,29 +78,37 @@ export function Navigation() {
               )} />
             </a>
           ))}
+          
+          <div className="h-4 w-px bg-codex-ash/50 mx-2" />
+          
+          <ThemeToggle />
+
           <a
             href="#newsletter"
-            className="bg-codex-gold text-codex-void font-bold text-[10px] uppercase tracking-widest px-6 py-2.5 rounded-full hover:bg-codex-gold-light transition-all"
+            className="bg-codex-gold text-codex-void font-bold text-[10px] uppercase tracking-widest px-6 py-2.5 rounded-full hover:bg-codex-gold-light transition-all shadow-[0_0_15px_rgba(201,169,98,0.2)] hover:shadow-[0_0_20px_rgba(201,169,98,0.4)]"
           >
             Begin Journey
           </a>
         </nav>
 
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden text-codex-cream"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"} 
-            />
-          </svg>
-        </button>
+        {/* Mobile Toggle Group */}
+        <div className="flex items-center space-x-4 md:hidden">
+          <ThemeToggle />
+          <button 
+            className="text-codex-cream transition-colors duration-500"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                strokeWidth={2} 
+                d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"} 
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -112,13 +121,13 @@ export function Navigation() {
             key={link.id}
             href={`#${link.id}`}
             onClick={() => setIsMobileMenuOpen(false)}
-            className="font-bodoni text-3xl text-codex-cream hover:text-codex-gold transition-colors"
+            className="font-bodoni text-3xl text-codex-cream hover:text-codex-gold transition-colors duration-500"
           >
             {link.label}
           </a>
         ))}
         <button 
-          className="absolute top-8 right-8 text-codex-cream"
+          className="absolute top-8 right-8 text-codex-cream transition-colors duration-500"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">

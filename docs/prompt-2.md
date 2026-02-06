@@ -1,1 +1,6 @@
 please meticulously review and analyze @README.md , @plan.md , @phase-1.md , @phase-2.md , @phase-3.md and @phase-4.md to have a deep understanding of the WHAT, WHY and HOW of the project and its codebase design and architecture. Then meticulously plan and proceed with the implementation in phases, sequentially phase by phase. Adapt the exiting scaffolding files (`package.json`, `tsconfig.json` and `vite.config.ts` ) as necessary during execution. 
+
+---
+
+Awesome job on your meticulous analysis, planning and execution. Please keep up the good work in your rigorous and meticulous approach to planning and execution. Now, please meticulously investigate how best to implement a light/day mode with a nice 'day/night' toggle switch icon on the top navigation bar, implement it with taste without affecting the overall visual aesthetics, and for this "day" (light) mode, make the overall color lighter with good contrast for different elements and sections, improve the color gradient. Also improvements the animation effects overall to enhance user experience and visual aesthetics. Then meticulously create an implementation plan for the enhancement. Review and validate the implementation plan carefully befor proceeding to execute meticulously.
+

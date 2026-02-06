@@ -49,6 +49,12 @@ export function useHeritageParticles({
     window.addEventListener("resize", resizeCanvas);
 
     // Initialize particles
+    const getThemeColor = () => {
+      const styles = getComputedStyle(document.documentElement);
+      const gold = styles.getPropertyValue("--color-codex-gold").trim() || "#C9A962";
+      return gold;
+    };
+
     particlesRef.current = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -56,7 +62,7 @@ export function useHeritageParticles({
       speedX: (Math.random() - 0.5) * 0.5,
       speedY: (Math.random() - 0.5) * 0.5,
       opacity: 0.1 + Math.random() * 0.2,
-      hue: 45 + Math.random() * 10, // Gold spectrum
+      hue: 45, // Will be updated by fillStyle if using hsl
     }));
 
     let mouseX = 0;
@@ -73,9 +79,10 @@ export function useHeritageParticles({
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const particleColor = getThemeColor();
 
       particlesRef.current.forEach((particle) => {
-        // Cursor influence (repulsion)
+        // ... repulsion ...
         if (cursorInfluence) {
           const dx = particle.x - mouseX;
           const dy = particle.y - mouseY;
@@ -110,8 +117,10 @@ export function useHeritageParticles({
         // Draw particle
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${particle.hue}, 70%, 70%, ${particle.opacity})`;
+        ctx.fillStyle = particleColor;
+        ctx.globalAlpha = particle.opacity;
         ctx.fill();
+        ctx.globalAlpha = 1.0;
       });
 
       animationRef.current = requestAnimationFrame(animate);

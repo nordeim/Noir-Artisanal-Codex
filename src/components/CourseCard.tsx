@@ -32,7 +32,7 @@ export function CourseCard({ course, delay = 0, isVisible }: CourseCardProps) {
   return (
     <article
       className={cn(
-        "group relative bg-codex-slate rounded-xl overflow-hidden border border-codex-ash",
+        "group relative bg-codex-slate rounded-xl overflow-hidden border border-codex-ash glass-shine",
         "transition-all duration-700 ease-codex-smooth",
         "hover:-translate-y-3 hover:scale-[1.02] hover:shadow-2xl hover:shadow-codex-gold/10",
         "hover:border-codex-gold/30",

@@ -59,7 +59,8 @@ The project follows a **Feature-Driven Component Architecture**, flattening comp
 │   │   └── NewsletterSection.tsx   # [Template] Form with state
 │   ├── hooks/                  # Custom React Hooks
 │   │   ├── useHeritageParticles.ts # Canvas physics engine
-│   │   └── useScrollAnimation.ts   # IntersectionObserver logic
+│   │   ├── useScrollAnimation.ts   # IntersectionObserver logic
+│   │   └── useTheme.ts             # Theme management (Light/Dark)
 │   ├── utils/
 │   │   └── cn.ts               # Class merging utility
 │   ├── App.tsx                 # Application Root (Layout & Composition)
@@ -88,12 +89,19 @@ The design system is implemented **purely in CSS/Tailwind**, avoiding heavy Java
 
 ### 4.1 Atmospheric Layering (The "Void")
 Defined in `index.css`, the background is a composite of three layers:
-1.  **Base**: `#090807` (Codex Void).
+1.  **Base**: `#090807` (Dark) / `#FCFBF7` (Light).
 2.  **Texture**: Nanyang Heritage Paper (SVG Base64) @ 3% opacity.
 3.  **Pattern**: Animated Peranakan tile pattern (CSS repeating-linear-gradient).
 4.  **Lighting**: Volumetric radial gradients simulating "golden hour" shafts of light.
 
-### 4.2 Typography System
+### 4.2 Theme Management (Day & Night)
+The project implements a comprehensive light mode ("Day Atelier") alongside the signature dark mode ("Noir Codex").
+*   **Mechanism**: A custom `useTheme` hook toggles a `.light` class on the `html` element.
+*   **Persistence**: Theme preference is saved in `localStorage` and respects system preferences on first load.
+*   **Visual Continuity**: Global CSS transitions ensure a cinematic shift between themes (500ms duration).
+*   **Palette Shift**: Light mode uses warm parchment tones (`#FCFBF7`) with deep gold (`#B8860B`) for optimal contrast.
+
+### 4.3 Typography System
 *   **Headings**: `Bodoni Moda` (Serif, High Contrast). Features **Letterpress Effect** (CSS `text-shadow` + blur).
 *   **Body**: `Instrument Sans` (Sans-serif, Geometric). Optimized for readability on dark backgrounds.
 

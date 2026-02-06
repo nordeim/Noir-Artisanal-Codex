@@ -40,15 +40,16 @@ export function NewsletterSection() {
         />
 
         <div className={cn(
-          "bg-codex-slate/50 border border-codex-ash p-8 md:p-12 rounded-2xl relative overflow-hidden transition-all duration-1000 delay-600",
+          "bg-codex-slate/50 border border-codex-ash p-8 md:p-12 rounded-2xl relative overflow-hidden transition-all duration-1000 delay-600 glass-shine",
           isVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         )}>
-          {/* Decorative flourishes */}
+          {/* Decorative flourishes ... existing ... */}
           <CornerFlourish position="top-left" size={32} className="opacity-10" />
           <CornerFlourish position="bottom-right" size={32} className="opacity-10" />
 
           {status === "success" ? (
             <div className="text-center py-8 animate-fade-in-up">
+              {/* ... existing success state ... */}
               <div className="w-16 h-16 bg-codex-gold/20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-codex-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -67,12 +68,12 @@ export function NewsletterSection() {
                   placeholder="Enter your email address"
                   required
                   disabled={status === "loading"}
-                  className="flex-grow bg-codex-void border border-codex-ash px-6 py-4 rounded-full font-instrument text-codex-cream placeholder:text-codex-mist focus:outline-none focus:ring-2 focus:ring-codex-gold/50 transition-all"
+                  className="flex-grow bg-codex-void border border-codex-ash px-6 py-4 rounded-full font-instrument text-codex-cream placeholder:text-codex-mist focus:outline-none focus:ring-2 focus:ring-codex-gold/50 transition-all shadow-inner"
                 />
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="bg-codex-gold text-codex-void font-bold px-10 py-4 rounded-full hover:bg-codex-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden"
+                  className="bg-codex-gold text-codex-void font-bold px-10 py-4 rounded-full hover:bg-codex-gold-light transition-all disabled:opacity-50 disabled:cursor-not-allowed group relative overflow-hidden shadow-lg shadow-codex-gold/20"
                 >
                   <span className={cn(status === "loading" ? "opacity-0" : "opacity-100")}>Download Guide</span>
                   {status === "loading" && (
